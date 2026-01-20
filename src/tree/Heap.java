@@ -60,6 +60,13 @@ public class Heap {
         }
     }
 
+    public int delete(){
+        int root = this.heap[0];
+        this.heap[0] = this.heap[--this.size];
+        this.heapifyDown(0);
+        return root;
+    }
+
     public void heapifyUp(int index) {
         while (this.hasParent(index) && heap[index] < parent(index)) {
             swap(index, getParentIndex(index));
@@ -67,12 +74,28 @@ public class Heap {
         }
     }
 
+    public void heapifyDown(int index){
+        while (this.hasLeftChild(index)){
+            int smallerChildIndex = this.getLeftChildIndex(index);
+            if (hasRightChild(index) && this.leftChild(index) > this.rightChild(index)){
+                smallerChildIndex = this.getRightChildIndex(index);
+            }
+            if (this.heap[index] < this.heap[smallerChildIndex]){
+                break;
+            }
+            else {
+                this.swap(index, smallerChildIndex);
+            }
+            index = smallerChildIndex;
+        }
+    }
     public void printHeap() {
         int tmp = 2;
         for (int i = 0; i < this.size; i++) {
             System.out.print(this.heap[i] + " (" + (i + 1) + ") ");
             if (tmp - 2 == i) {
                 tmp = tmp * 2;
+                System.out.println();
             }
         }
     }
@@ -89,5 +112,8 @@ public class Heap {
 
         minHeap.printHeap();
         System.out.println();
+        System.out.println();
+        minHeap.delete();
+        minHeap.printHeap();
     }
 }
