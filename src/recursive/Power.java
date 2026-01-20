@@ -1,4 +1,4 @@
-package Recursive;
+package recursive;
 
 public class Power {
     public static double power(double num, int pow){

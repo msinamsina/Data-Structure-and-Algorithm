@@ -1,4 +1,4 @@
-package Recursive;
+package recursive;
 
 public class Fibonacci {
     public static int fibo(int n) {

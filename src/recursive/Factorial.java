@@ -1,4 +1,4 @@
-package Recursive;
+package recursive;
 
 public class Factorial {
     public static int factorial(int n){
