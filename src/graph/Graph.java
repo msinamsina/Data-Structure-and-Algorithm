@@ -2,22 +2,21 @@ package graph;
 
 import sun.misc.Queue;
 
-import java.util.Arrays;
 import java.util.LinkedList;
-import java.util.Stack;
 
 public class Graph {
     private int vertices;
     private LinkedList<Integer>[] adjacencyList;
 
-    public Graph(int vertices){
+    public Graph(int vertices) {
         this.vertices = vertices;
         this.adjacencyList = new LinkedList[vertices];
         for (int i = 0; i < vertices; i++) {
             this.adjacencyList[i] = new LinkedList<>();
         }
     }
-    public void addEdge(int source, int destination){
+
+    public void addEdge(int source, int destination) {
         this.adjacencyList[source].add(destination);
     }
 
@@ -28,11 +27,11 @@ public class Graph {
         visited[start] = true;
         queue.enqueue(start);
 
-        while (!queue.isEmpty()){
+        while (!queue.isEmpty()) {
             int node = queue.dequeue();
             System.out.println(node);
-            for (int n:this.adjacencyList[node]){
-                if (!visited[n]){
+            for (int n : this.adjacencyList[node]) {
+                if (!visited[n]) {
                     visited[n] = true;
                     queue.enqueue(n);
                 }
@@ -46,12 +45,12 @@ public class Graph {
 
     }
 
-    private void DFSUtil(int start, boolean[] visited){
+    private void DFSUtil(int start, boolean[] visited) {
         System.out.println(start);
         visited[start] = true;
 
-        for (int n:this.adjacencyList[start]){
-            if (!visited[n]){
+        for (int n : this.adjacencyList[start]) {
+            if (!visited[n]) {
                 DFSUtil(n, visited);
             }
         }
